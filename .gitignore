@@ -1,0 +1,16 @@
+# Raw and intermediate data (large, never commit)
+data/
+*.csv
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
