@@ -22,7 +22,7 @@ MONTHS = {
 
 
 def list_resources():
-    """Return {'2020-01': url, ...} read from the resource titles."""
+    """Return {'2020-01': (url, size_in_bytes), ...} read from the resource titles."""
     resp = requests.get(API_URL, params={"id": DATASET_ID}, timeout=60)
     resp.raise_for_status()
     result = {}
@@ -30,7 +30,7 @@ def list_resources():
         # Title looks like "Ocak 2020 Toplu Ulaşım Verisi"
         month_name, year = res["name"].split()[:2]
         key = f"{year}-{MONTHS[month_name]:02d}"
-        result[key] = res["url"]
+        result[key] = (res["url"], res.get("size") or 0)
     return dict(sorted(result.items()))
 
 
@@ -65,8 +65,12 @@ def main():
     resources = list_resources()
     print(f"Found {len(resources)} monthly files, {min(resources)} .. {max(resources)}")
 
-    for key, url in resources.items():
+    for key, (url, size) in resources.items():
         if only and key != only:
+            continue
+        if size < 1000:
+            # IBB published header-only files for 2024-11 and 2024-12.
+            print(f"{key}: source file is empty ({size} bytes), skipping")
             continue
         target = RAW_DIR / f"rail_{key.replace('-', '_')}.csv"
         if target.exists():
