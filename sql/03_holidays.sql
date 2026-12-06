@@ -1,0 +1,101 @@
+-- Official holidays in Turkey, 2020-2024 (model feature: "is this day special?").
+-- kind: resmi_tatil | dini_bayram | arife (half-day before a bayram)
+-- Administrative leave bridges (idari izin) are not included.
+-- Re-runnable: existing dates are skipped.
+
+INSERT INTO holidays (holiday_date, name, kind) VALUES
+-- ===== Fixed national holidays =====
+('2020-01-01', 'Yılbaşı', 'resmi_tatil'),
+('2020-04-23', 'Ulusal Egemenlik ve Çocuk Bayramı', 'resmi_tatil'),
+('2020-05-01', 'Emek ve Dayanışma Günü', 'resmi_tatil'),
+('2020-05-19', 'Atatürk''ü Anma, Gençlik ve Spor Bayramı', 'resmi_tatil'),
+('2020-07-15', 'Demokrasi ve Milli Birlik Günü', 'resmi_tatil'),
+('2020-08-30', 'Zafer Bayramı', 'resmi_tatil'),
+('2020-10-28', 'Cumhuriyet Bayramı Arifesi', 'arife'),
+('2020-10-29', 'Cumhuriyet Bayramı', 'resmi_tatil'),
+
+('2021-01-01', 'Yılbaşı', 'resmi_tatil'),
+('2021-04-23', 'Ulusal Egemenlik ve Çocuk Bayramı', 'resmi_tatil'),
+('2021-05-01', 'Emek ve Dayanışma Günü', 'resmi_tatil'),
+('2021-05-19', 'Atatürk''ü Anma, Gençlik ve Spor Bayramı', 'resmi_tatil'),
+('2021-07-15', 'Demokrasi ve Milli Birlik Günü', 'resmi_tatil'),
+('2021-08-30', 'Zafer Bayramı', 'resmi_tatil'),
+('2021-10-28', 'Cumhuriyet Bayramı Arifesi', 'arife'),
+('2021-10-29', 'Cumhuriyet Bayramı', 'resmi_tatil'),
+
+('2022-01-01', 'Yılbaşı', 'resmi_tatil'),
+('2022-04-23', 'Ulusal Egemenlik ve Çocuk Bayramı', 'resmi_tatil'),
+-- 1 May 2022 is also the arife of Ramazan Bayramı
+('2022-05-01', 'Emek ve Dayanışma Günü / Ramazan Bayramı Arifesi', 'resmi_tatil'),
+('2022-05-19', 'Atatürk''ü Anma, Gençlik ve Spor Bayramı', 'resmi_tatil'),
+('2022-07-15', 'Demokrasi ve Milli Birlik Günü', 'resmi_tatil'),
+('2022-08-30', 'Zafer Bayramı', 'resmi_tatil'),
+('2022-10-28', 'Cumhuriyet Bayramı Arifesi', 'arife'),
+('2022-10-29', 'Cumhuriyet Bayramı', 'resmi_tatil'),
+
+('2023-01-01', 'Yılbaşı', 'resmi_tatil'),
+-- 23 April 2023 is also the 3rd day of Ramazan Bayramı
+('2023-04-23', 'Ulusal Egemenlik ve Çocuk Bayramı / Ramazan Bayramı 3. Gün', 'resmi_tatil'),
+('2023-05-01', 'Emek ve Dayanışma Günü', 'resmi_tatil'),
+('2023-05-19', 'Atatürk''ü Anma, Gençlik ve Spor Bayramı', 'resmi_tatil'),
+('2023-07-15', 'Demokrasi ve Milli Birlik Günü', 'resmi_tatil'),
+('2023-08-30', 'Zafer Bayramı', 'resmi_tatil'),
+('2023-10-28', 'Cumhuriyet Bayramı Arifesi', 'arife'),
+('2023-10-29', 'Cumhuriyet Bayramı', 'resmi_tatil'),
+
+('2024-01-01', 'Yılbaşı', 'resmi_tatil'),
+('2024-04-23', 'Ulusal Egemenlik ve Çocuk Bayramı', 'resmi_tatil'),
+('2024-05-01', 'Emek ve Dayanışma Günü', 'resmi_tatil'),
+('2024-05-19', 'Atatürk''ü Anma, Gençlik ve Spor Bayramı', 'resmi_tatil'),
+('2024-07-15', 'Demokrasi ve Milli Birlik Günü', 'resmi_tatil'),
+('2024-08-30', 'Zafer Bayramı', 'resmi_tatil'),
+('2024-10-28', 'Cumhuriyet Bayramı Arifesi', 'arife'),
+('2024-10-29', 'Cumhuriyet Bayramı', 'resmi_tatil'),
+
+-- ===== Ramazan Bayramı (3 days + arife) =====
+('2020-05-23', 'Ramazan Bayramı Arifesi', 'arife'),
+('2020-05-24', 'Ramazan Bayramı 1. Gün', 'dini_bayram'),
+('2020-05-25', 'Ramazan Bayramı 2. Gün', 'dini_bayram'),
+('2020-05-26', 'Ramazan Bayramı 3. Gün', 'dini_bayram'),
+('2021-05-12', 'Ramazan Bayramı Arifesi', 'arife'),
+('2021-05-13', 'Ramazan Bayramı 1. Gün', 'dini_bayram'),
+('2021-05-14', 'Ramazan Bayramı 2. Gün', 'dini_bayram'),
+('2021-05-15', 'Ramazan Bayramı 3. Gün', 'dini_bayram'),
+('2022-05-02', 'Ramazan Bayramı 1. Gün', 'dini_bayram'),
+('2022-05-03', 'Ramazan Bayramı 2. Gün', 'dini_bayram'),
+('2022-05-04', 'Ramazan Bayramı 3. Gün', 'dini_bayram'),
+('2023-04-20', 'Ramazan Bayramı Arifesi', 'arife'),
+('2023-04-21', 'Ramazan Bayramı 1. Gün', 'dini_bayram'),
+('2023-04-22', 'Ramazan Bayramı 2. Gün', 'dini_bayram'),
+('2024-04-09', 'Ramazan Bayramı Arifesi', 'arife'),
+('2024-04-10', 'Ramazan Bayramı 1. Gün', 'dini_bayram'),
+('2024-04-11', 'Ramazan Bayramı 2. Gün', 'dini_bayram'),
+('2024-04-12', 'Ramazan Bayramı 3. Gün', 'dini_bayram'),
+
+-- ===== Kurban Bayramı (4 days + arife) =====
+('2020-07-30', 'Kurban Bayramı Arifesi', 'arife'),
+('2020-07-31', 'Kurban Bayramı 1. Gün', 'dini_bayram'),
+('2020-08-01', 'Kurban Bayramı 2. Gün', 'dini_bayram'),
+('2020-08-02', 'Kurban Bayramı 3. Gün', 'dini_bayram'),
+('2020-08-03', 'Kurban Bayramı 4. Gün', 'dini_bayram'),
+('2021-07-19', 'Kurban Bayramı Arifesi', 'arife'),
+('2021-07-20', 'Kurban Bayramı 1. Gün', 'dini_bayram'),
+('2021-07-21', 'Kurban Bayramı 2. Gün', 'dini_bayram'),
+('2021-07-22', 'Kurban Bayramı 3. Gün', 'dini_bayram'),
+('2021-07-23', 'Kurban Bayramı 4. Gün', 'dini_bayram'),
+('2022-07-08', 'Kurban Bayramı Arifesi', 'arife'),
+('2022-07-09', 'Kurban Bayramı 1. Gün', 'dini_bayram'),
+('2022-07-10', 'Kurban Bayramı 2. Gün', 'dini_bayram'),
+('2022-07-11', 'Kurban Bayramı 3. Gün', 'dini_bayram'),
+('2022-07-12', 'Kurban Bayramı 4. Gün', 'dini_bayram'),
+('2023-06-27', 'Kurban Bayramı Arifesi', 'arife'),
+('2023-06-28', 'Kurban Bayramı 1. Gün', 'dini_bayram'),
+('2023-06-29', 'Kurban Bayramı 2. Gün', 'dini_bayram'),
+('2023-06-30', 'Kurban Bayramı 3. Gün', 'dini_bayram'),
+('2023-07-01', 'Kurban Bayramı 4. Gün', 'dini_bayram'),
+('2024-06-15', 'Kurban Bayramı Arifesi', 'arife'),
+('2024-06-16', 'Kurban Bayramı 1. Gün', 'dini_bayram'),
+('2024-06-17', 'Kurban Bayramı 2. Gün', 'dini_bayram'),
+('2024-06-18', 'Kurban Bayramı 3. Gün', 'dini_bayram'),
+('2024-06-19', 'Kurban Bayramı 4. Gün', 'dini_bayram')
+ON CONFLICT (holiday_date) DO NOTHING;
