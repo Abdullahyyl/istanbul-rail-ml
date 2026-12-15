@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="500" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#191919">System architecture: Istanbul rail ridership forecasting and anomaly detection</text>
+
+  <!-- External source -->
+  <rect x="20" y="44" width="260" height="46" rx="8" fill="#f2f2f2" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="150" y="64" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">IBB Open Data Portal</text>
+  <text x="150" y="82" text-anchor="middle" font-size="12" fill="#444">CKAN API, hourly transport CSV files</text>
+
+  <!-- Single machine boundary -->
+  <rect x="20" y="104" width="960" height="506" rx="12" fill="none" stroke="#7a7a7a" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="34" y="124" font-size="13" font-style="italic" fill="#555">Single machine (localhost), Windows + Docker Desktop</text>
+
+  <!-- Raw files -->
+  <rect x="40" y="150" width="200" height="76" rx="8" fill="#f2f2f2" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="140" y="178" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">data/raw/*.csv</text>
+  <text x="140" y="198" text-anchor="middle" font-size="12" fill="#444">58 monthly files (about 65 GB)</text>
+  <text x="140" y="214" text-anchor="middle" font-size="12" fill="#444">not stored in Git</text>
+
+  <!-- Python layer -->
+  <rect x="300" y="136" width="340" height="354" rx="10" fill="#fff4ec" stroke="#f47230" stroke-width="2"/>
+  <text x="470" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">Python 3.13 (virtual environment)</text>
+
+  <rect x="320" y="170" width="300" height="76" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="1.5"/>
+  <text x="470" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">download.py + load.py</text>
+  <text x="470" y="216" text-anchor="middle" font-size="12" fill="#444">ETL: keep rail rows only, sum per</text>
+  <text x="470" y="232" text-anchor="middle" font-size="12" fill="#444">date, hour and line (pandas, chunked)</text>
+
+  <rect x="320" y="282" width="300" height="76" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="1.5"/>
+  <text x="470" y="308" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">features.py</text>
+  <text x="470" y="328" text-anchor="middle" font-size="12" fill="#444">SQL query, fill missing hours, calendar,</text>
+  <text x="470" y="344" text-anchor="middle" font-size="12" fill="#444">holiday and lag features</text>
+
+  <rect x="320" y="394" width="300" height="80" rx="8" fill="#ffffff" stroke="#f47230" stroke-width="1.5"/>
+  <text x="470" y="418" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">train.py + detect_anomalies.py</text>
+  <text x="470" y="438" text-anchor="middle" font-size="12" fill="#444">Random Forest (scikit-learn), metrics,</text>
+  <text x="470" y="454" text-anchor="middle" font-size="12" fill="#444">z-score anomaly rule</text>
+
+  <!-- Database -->
+  <rect x="700" y="136" width="260" height="354" rx="10" fill="#e8f1fc" stroke="#257de0" stroke-width="2"/>
+  <text x="830" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">PostgreSQL 16</text>
+  <text x="830" y="176" text-anchor="middle" font-size="12" fill="#444">Docker container, TCP port 5432</text>
+
+  <rect x="716" y="192" width="228" height="124" rx="8" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+  <text x="830" y="214" text-anchor="middle" font-size="13" font-weight="bold" fill="#191919">Input tables</text>
+  <text x="830" y="238" text-anchor="middle" font-size="12" fill="#333">lines</text>
+  <text x="830" y="256" text-anchor="middle" font-size="12" fill="#333">ridership (577,891 rows)</text>
+  <text x="830" y="274" text-anchor="middle" font-size="12" fill="#333">holidays</text>
+  <text x="830" y="292" text-anchor="middle" font-size="12" fill="#333">ridership_json (benchmark copy)</text>
+
+  <rect x="716" y="332" width="228" height="140" rx="8" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+  <text x="830" y="354" text-anchor="middle" font-size="13" font-weight="bold" fill="#191919">Output tables (written back)</text>
+  <text x="830" y="380" text-anchor="middle" font-size="12" fill="#333">model_runs (metrics, parameters)</text>
+  <text x="830" y="400" text-anchor="middle" font-size="12" fill="#333">predictions</text>
+  <text x="830" y="420" text-anchor="middle" font-size="12" fill="#333">anomalies</text>
+  <text x="830" y="448" text-anchor="middle" font-size="11" fill="#555">indexes: ridership(date), GIN on JSON</text>
+
+  <!-- Streamlit and browser -->
+  <rect x="300" y="520" width="340" height="64" rx="8" fill="#eef7f0" stroke="#008a17" stroke-width="2"/>
+  <text x="470" y="548" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">Streamlit app (app/streamlit_app.py)</text>
+  <text x="470" y="568" text-anchor="middle" font-size="12" fill="#444">charts and tables with plotly</text>
+
+  <rect x="40" y="520" width="200" height="64" rx="8" fill="#f2f2f2" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="140" y="548" text-anchor="middle" font-size="14" font-weight="bold" fill="#191919">User's browser</text>
+  <text x="140" y="568" text-anchor="middle" font-size="12" fill="#444">http://localhost:8501</text>
+
+  <!-- Arrows: 1 download over HTTPS -->
+  <polyline points="280,67 470,67 470,170" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="380" y="60" text-anchor="middle" font-size="12" fill="#191919">1 HTTPS download</text>
+
+  <!-- 2 save CSV, 3 read CSV -->
+  <line x1="320" y1="188" x2="242" y2="188" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="280" y="181" text-anchor="middle" font-size="12" fill="#191919">2 save</text>
+  <line x1="242" y1="222" x2="320" y2="222" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="280" y="240" text-anchor="middle" font-size="12" fill="#191919">3 read</text>
+
+  <!-- 4 INSERT ridership -->
+  <line x1="620" y1="208" x2="700" y2="208" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="660" y="200" text-anchor="middle" font-size="12" fill="#191919">4 INSERT</text>
+
+  <!-- 5 SELECT for the model -->
+  <line x1="700" y1="320" x2="622" y2="320" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="660" y="312" text-anchor="middle" font-size="12" fill="#191919">5 SELECT</text>
+
+  <!-- features to model -->
+  <line x1="470" y1="358" x2="470" y2="392" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="480" y="380" font-size="12" fill="#191919">DataFrame</text>
+
+  <!-- 6 INSERT results -->
+  <line x1="620" y1="434" x2="700" y2="434" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="660" y="426" text-anchor="middle" font-size="12" fill="#191919">6 INSERT</text>
+
+  <!-- 7 SELECT for the app -->
+  <polyline points="830,490 830,552 642,552" fill="none" stroke="#444" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="740" y="544" text-anchor="middle" font-size="12" fill="#191919">7 SELECT</text>
+
+  <!-- 8 HTTP -->
+  <line x1="298" y1="552" x2="242" y2="552" stroke="#444" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="270" y="544" text-anchor="middle" font-size="12" fill="#191919">8 HTTP</text>
+
+  <!-- Legend -->
+  <text x="34" y="604" font-size="11" fill="#555">Steps: data in (1-4), model reads and writes back (5-6), app reads results (7-8). Python talks to PostgreSQL via SQLAlchemy/psycopg2 over TCP.</text>
+</svg>
