@@ -14,3 +14,6 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+
+# Database backups (shared by e-mail, not through Git)
+backup/

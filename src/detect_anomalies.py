@@ -4,7 +4,7 @@ Step 1: leave-one-year-out predictions. Each year is predicted by a Random Fores
         that was trained on the OTHER years, so the model has never seen that year
         (otherwise it would simply memorise the pandemic days).
 Step 2: residual = actual - predicted, scored per line and hour of day:
-        z = residual / std(residual of that line and hour).
+        z = (residual - mean) / std, using the residuals of that line and hour.
 Step 3: |z| > Z_LIMIT and |residual| >= MIN_ABS_RESIDUAL  ->  anomaly.
 
 Usage:
@@ -47,7 +47,9 @@ def find_anomalies(df, holiday_names):
     """Score residuals per (line, hour) and keep the large ones."""
     df = df.copy()
     df["residual"] = df["passages"] - df["predicted"]
-    df["score"] = df["residual"] / df.groupby(["line_id", "ride_hour"])["residual"].transform("std")
+    group = df.groupby(["line_id", "ride_hour"])["residual"]
+    # Standard z-score: (value - mean) / standard deviation, per line and hour of day
+    df["score"] = (df["residual"] - group.transform("mean")) / group.transform("std")
 
     flagged = df[(df["score"].abs() > Z_LIMIT) & (df["residual"].abs() >= MIN_ABS_RESIDUAL)].copy()
 

@@ -47,8 +47,9 @@ Test period: 1 January - 31 July 2024, 18 lines, 91,704 line-hours.
 MAPE is computed only on hours with at least 100 actual passages (night hours would divide by almost zero).
 
 Anomaly detection uses a leave-one-year-out Random Forest, so each year is predicted by a model that has not seen it.
-An hour is an anomaly when `|z| > 3` (z-score of the residual per line and hour of day) and the gap is at least 100 passages.
-This finds 10,784 anomalous hours (1.7%), mostly holidays and the start of the pandemic (16 March 2020).
+An hour is an anomaly when `|z| > 3` (z-score `(residual - mean) / std`, per line and hour of day) and the gap is at least 100 passages.
+The modelled lines are chosen from the training period only (2020-2023), so the test data is never used for that choice.
+This finds 10,691 anomalous hours (1.7%), mostly holidays and the start of the pandemic (16 March 2020).
 
 JSON vs table benchmark results: [docs/report/benchmark_results.md](docs/report/benchmark_results.md).
 
@@ -91,7 +92,28 @@ python -m venv .venv
 .venv\Scripts\python -m src.db
 ```
 
-## Run the pipeline
+## Quick start: restore the finished database (about 10 seconds)
+
+Downloading and loading all data takes about 90 minutes (see below). To see the finished system
+right away, restore the database backup `rail_db.dump` (22 MB, sent with the project e-mail; it is not in Git).
+It contains all tables with the loaded data, predictions and anomalies. Use it on the fresh database from Setup step 2:
+
+```powershell
+mkdir backup                      # put rail_db.dump into this folder
+docker cp backup\rail_db.dump rail_postgres:/tmp/rail_db.dump
+docker exec rail_postgres pg_restore -U rail_user -d rail_db --no-owner /tmp/rail_db.dump
+.venv\Scripts\streamlit run app\streamlit_app.py     # opens http://localhost:8501
+```
+
+Check: `docker exec rail_postgres psql -U rail_user -d rail_db -c "SELECT count(*) FROM ridership;"` should print 577891.
+
+To create a new backup yourself:
+```powershell
+docker exec rail_postgres pg_dump -U rail_user -d rail_db -Fc --no-owner -f /tmp/rail_db.dump
+docker cp rail_postgres:/tmp/rail_db.dump backup\rail_db.dump
+```
+
+## Run the pipeline from scratch
 
 Run in this order (all from the project folder):
 
@@ -151,4 +173,5 @@ data/                     raw CSV files (not in Git)
 - IBB data ends effectively in July 2024 (see Data).
 - The model can only forecast levels it has seen; ridership grew during 2020-2023, so 2024 is slightly under-predicted (mean residual +54 passages per line-hour).
 - The anomaly rule finds sudden shocks (start of the pandemic) but not long-lasting regimes: the lag features adapt to the new level within a week.
+- The day exactly one week after a holiday is often flagged as an anomaly by mistake: the 7-day lag feature then points at the (quiet) holiday, so the model expects too few passengers. Example: 8 January 2024 (lag = 1 January) and 8 May 2023 (lag = 1 May). These are model artefacts, not real events.
 - Holiday dates were entered by hand for 2020-2024; administrative leave bridges are not included.
