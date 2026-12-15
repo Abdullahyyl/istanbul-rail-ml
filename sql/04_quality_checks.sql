@@ -37,17 +37,16 @@ WHERE r.ride_date < DATE '2024-08-01'
 GROUP BY l.line_code, l.line_name
 ORDER BY total_passages DESC;
 
-\echo '--- 4. Lines usable for the model: data in train (2020-2023) AND test (2024-01..07), enough volume'
+\echo '--- 4. Lines used by the model (same rule as src/features.py, measured on the TRAINING period 2020-2023 only)'
+-- At least 365 days of training data and an average of at least 100 passages per active hour.
 SELECT l.line_code,
        l.line_name,
-       count(DISTINCT r.ride_date) FILTER (WHERE r.ride_date <  DATE '2024-01-01') AS train_days,
-       count(DISTINCT r.ride_date) FILTER (WHERE r.ride_date >= DATE '2024-01-01') AS test_days,
-       round(avg(r.passages))                                                      AS avg_passages_per_hour
+       count(DISTINCT r.ride_date) AS train_days,
+       round(avg(r.passages))      AS avg_passages_per_hour
 FROM ridership r
 JOIN lines l USING (line_id)
-WHERE r.ride_date < DATE '2024-08-01'
+WHERE r.ride_date < DATE '2024-01-01'
 GROUP BY l.line_code, l.line_name
-HAVING count(DISTINCT r.ride_date) FILTER (WHERE r.ride_date <  DATE '2024-01-01') >= 365
-   AND count(DISTINCT r.ride_date) FILTER (WHERE r.ride_date >= DATE '2024-01-01') >= 150
-   AND avg(r.passages) >= 50
+HAVING count(DISTINCT r.ride_date) >= 365
+   AND avg(r.passages) >= 100
 ORDER BY avg_passages_per_hour DESC;

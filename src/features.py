@@ -12,19 +12,20 @@ DATA_END = "2024-08-01"
 # Time-based split (no random shuffling for time series).
 TEST_START = "2024-01-01"
 # A line needs at least this many passages per active hour to be modelled.
+# Both rules below are measured on the TRAINING period only, so the choice of
+# lines never looks at the test data (no leakage).
 MIN_AVG_PASSAGES = 100
-# A line needs this many days of data before the test period to be learned.
+# A line needs this many days of data in the training period to be learned.
 MIN_TRAIN_DAYS = 365
 
 SQL = """
 WITH model_lines AS (
-    -- Keep only lines with enough history and enough volume
+    -- Keep only lines with enough history and enough volume in the training period
     SELECT line_id
     FROM ridership
-    WHERE ride_date < :data_end
+    WHERE ride_date < :test_start
     GROUP BY line_id
-    HAVING count(DISTINCT ride_date) FILTER (WHERE ride_date < :test_start) >= :min_train_days
-       AND count(DISTINCT ride_date) FILTER (WHERE ride_date >= :test_start) >= 150
+    HAVING count(DISTINCT ride_date) >= :min_train_days
        AND avg(passages) >= :min_avg
 ),
 line_days AS (
