@@ -53,6 +53,14 @@ This finds 10,691 anomalous hours (1.7%), mostly holidays and the start of the p
 
 JSON vs table benchmark results: [docs/report/benchmark_results.md](docs/report/benchmark_results.md).
 
+## Dashboard
+
+Every number and chart is read from PostgreSQL. Forecast tab, start of the pandemic (the blue line leaves the expected band on 16 March 2020):
+
+![Forecast tab](docs/report/images/dashboard_forecast_pandemic.png)
+
+More screenshots: [anomalies](docs/report/images/dashboard_anomalies.png), [model comparison](docs/report/images/dashboard_models.png), [New Year 2024](docs/report/images/dashboard_forecast_newyear.png).
+
 ## Software (versions used)
 
 | Software | Version |
