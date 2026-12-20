@@ -2,6 +2,8 @@
 
 Database Management course project (Biruni University).
 
+Medium article: [When Istanbul Stopped: Teaching a Database and a Model to Notice the Unusual](https://medium.com/@abdullahyayla268/when-istanbul-stopped-teaching-a-database-and-a-model-to-notice-the-unusual-2b818d76c6ca)
+
 A machine learning model forecasts the hourly ridership of Istanbul rail lines. It reads
 its training data **directly from PostgreSQL with SQL** (no CSV handed to the model) and
 **writes predictions, metrics and detected anomalies back to the database**. A Streamlit
