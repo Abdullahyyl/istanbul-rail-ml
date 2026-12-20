@@ -17,3 +17,6 @@ __pycache__/
 
 # Database backups (shared by e-mail, not through Git)
 backup/
+
+# Video files (too large for Git)
+*.mp4
